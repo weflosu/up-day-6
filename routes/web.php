@@ -24,7 +24,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/orders/{id}/delete', [\App\Http\Controllers\OrderController::class, 'delete'])->name('order.delete');
 
     Route::middleware('role')->group(function () {
-
+        Route::get('/admin', [\App\Http\Controllers\OrderController::class, 'adminorders'])->name('admin');
+        Route::post('/admin/status/{id}', [\App\Http\Controllers\OrderController::class, 'statusChange'])->name('admin.status.change');
     });
 
 });

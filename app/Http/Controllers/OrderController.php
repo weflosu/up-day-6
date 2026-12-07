@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Order;
 use Illuminate\Http\Request;
 
 class OrderController extends Controller
@@ -67,4 +68,21 @@ class OrderController extends Controller
         return back()->with('success', 'Отзыв добавлен');
     }
 
+    public function adminorders()
+    {
+        $orders = Order::with('user')->get();
+        return view('users.admin', compact('orders'));
+    }
+
+    public function statusChange(Request $request, $id)
+    {
+        $request->validate([
+            'status' => 'required|in:0,1,2',
+        ]);
+
+        $order = Order::findOrFail($id);
+        $order->update(['status' => $request->status]);
+
+        return redirect()->route('admin')->with('success', 'Статус изменен');
+    }
 }

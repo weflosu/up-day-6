@@ -23,7 +23,7 @@
                     @auth()
                         @if(auth()->user()->isAdmin)
                             <li class="nav-item">
-                                <a class="nav-link active" aria-current="page" href="{{ route('reg') }}">Панель администратора</a>
+                                <a class="nav-link active" aria-current="page" href="{{ route('admin') }}">Панель администратора</a>
                             </li>
                         @endif
                         <li class="nav-item">
