@@ -27,10 +27,10 @@
                             </li>
                         @endif
                         <li class="nav-item">
-                            <a class="nav-link active" aria-current="page" href="{{ route('reg') }}">Создать заявку</a>
+                            <a class="nav-link active" aria-current="page" href="{{ route('createorder') }}">Создать заявку</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ route('reg') }}">Мои заявки</a>
+                            <a class="nav-link" href="{{ route('orders') }}">Мои заявки</a>
                         </li>
                     @endauth
                 </ul>
